@@ -13,6 +13,15 @@ public class OrdenReparacion
         Estado = EstadoOrden.Enviada;
     }
 
+    public void AutoAprobar()
+    {
+        if (Estado is not (EstadoOrden.Enviada))
+        {
+            throw new InvalidOperationException($"No se puede auto aprobar una orden en estado {Estado}.");
+        }
+        Estado = EstadoOrden.AutoAprobada;
+    }
+
     public void PasarARevision()
     {
         if (Estado is not (EstadoOrden.Enviada))
@@ -53,7 +62,7 @@ public class OrdenReparacion
     {
         if (Estado is not (EstadoOrden.EnRevision))
         {
-            throw new InvalidOperationException($"No se puede pedir información una orden en estado {Estado}.");
+            throw new InvalidOperationException($"No se puede pedir información de una orden en estado {Estado}.");
         }
         Estado = EstadoOrden.InfoSolicitada;
     }

@@ -95,4 +95,28 @@ public class OrdenReparacionTests
 
         Assert.Equal(EstadoOrden.InfoSolicitada, orden.Estado);
     }
+
+    [Fact]
+    public void Enviar_DesdeInfoSolicitada_PasaAEnviada()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.PasarARevision();
+        orden.PedirInformacion();
+
+        orden.Enviar();
+
+        Assert.Equal(EstadoOrden.Enviada, orden.Estado);
+    }
+
+    [Fact]
+    public void AutoAprobar_DesdeEnviada_PasaAAutoAprobada()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+
+        orden.AutoAprobar();
+
+        Assert.Equal(EstadoOrden.AutoAprobada, orden.Estado);
+    }
 }
