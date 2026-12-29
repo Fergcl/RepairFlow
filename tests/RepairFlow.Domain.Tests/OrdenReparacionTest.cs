@@ -52,4 +52,23 @@ public class OrdenReparacionTests
         Assert.Equal(EstadoOrden.Aprobada, orden.Estado);
     }
 
+    [Fact]
+    public void Rechazar_DesdeEnRevision_PasaARechazada()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.PasarARevision();
+
+        orden.Rechazar();
+
+        Assert.Equal(EstadoOrden.Rechazada, orden.Estado);
+    }
+
+    [Fact]
+    public void Aprobar_DesdeBorrador_LanzaExcepcion()
+    {
+        var orden = new OrdenReparacion();
+
+        Assert.Throws<InvalidOperationException>(() => orden.Aprobar());
+    }
 }
