@@ -71,4 +71,16 @@ public class OrdenReparacionTests
 
         Assert.Throws<InvalidOperationException>(() => orden.Aprobar());
     }
+
+    [Fact]
+    public void AprobarParcialmente_DesdeEnRevision_PasaAAprobadaParcialmente()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.PasarARevision();
+
+        orden.AprobarParcialmente();
+
+        Assert.Equal(EstadoOrden.AprobadaParcial, orden.Estado);
+    }
 }
