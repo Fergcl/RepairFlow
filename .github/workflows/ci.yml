@@ -8,15 +8,23 @@ on:
 
 jobs:
   build-and-test:
+    name: Compilar y probar
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Descargar código
+        uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v6
+      - name: Instalar .NET
+        uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
-      - run: dotnet build --configuration Release
+      - name: Restaurar paquetes
+        run: dotnet restore
 
-      - run: dotnet test --configuration Release --no-build
+      - name: Compilar
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Ejecutar tests
+        run: dotnet test --configuration Release --no-build
