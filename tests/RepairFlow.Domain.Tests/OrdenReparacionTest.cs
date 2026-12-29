@@ -83,4 +83,16 @@ public class OrdenReparacionTests
 
         Assert.Equal(EstadoOrden.AprobadaParcial, orden.Estado);
     }
+
+    [Fact]
+    public void PedirInformacion_DesdeEnRevision_PasaAInfoSolicitada()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.PasarARevision();
+
+        orden.PedirInformacion();
+
+        Assert.Equal(EstadoOrden.InfoSolicitada, orden.Estado);
+    }
 }

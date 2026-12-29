@@ -49,4 +49,13 @@ public class OrdenReparacion
         Estado = EstadoOrden.AprobadaParcial;
     }
 
+    public void PedirInformacion()
+    {
+        if (Estado is not (EstadoOrden.EnRevision))
+        {
+            throw new InvalidOperationException($"No se puede pedir información una orden en estado {Estado}.");
+        }
+        Estado = EstadoOrden.InfoSolicitada;
+    }
+
 }
