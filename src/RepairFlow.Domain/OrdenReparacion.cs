@@ -1,5 +1,5 @@
-﻿namespace RepairFlow.Domain
-{
+﻿namespace RepairFlow.Domain;
+
     public class OrdenReparacion
     {
         public EstadoOrden Estado { get; private set; } = EstadoOrden.Borrador;
@@ -12,5 +12,32 @@
             }
             Estado = EstadoOrden.Enviada;
         }
+
+        public void PasarARevision()
+        {
+            if (Estado is not (EstadoOrden.Enviada))
+            {
+                throw new InvalidOperationException($"No se puede revisar una orden en estado {Estado}.");
+            }
+            Estado = EstadoOrden.EnRevision;
+        }
+
+        public void Aprobar()
+        {
+            if (Estado is not (EstadoOrden.EnRevision))
+            {
+                throw new InvalidOperationException($"No se puede aprobar una orden en estado {Estado}.");
+            }
+            Estado = EstadoOrden.Aprobada;
+        }
+
+        public void Rechazar()
+        {
+            if (Estado is not (EstadoOrden.EnRevision))
+            {
+                throw new InvalidOperationException($"No se puede rechazar una orden en estado {Estado}.");
+            }
+            Estado = EstadoOrden.Rechazada;
+        }
+
     }
-}

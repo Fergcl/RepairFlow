@@ -28,4 +28,28 @@ public class OrdenReparacionTests
 
         Assert.Throws<InvalidOperationException>(() => orden.Enviar());
     }
+
+    [Fact]
+    public void PasarARevision_DesdeEnviada_PasaAEnRevision()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+
+        orden.PasarARevision();
+
+        Assert.Equal(EstadoOrden.EnRevision, orden.Estado);
+    }
+
+    [Fact]
+    public void Aprobar_DesdeEnRevision_PasaAAprobada()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.PasarARevision();
+
+        orden.Aprobar();
+
+        Assert.Equal(EstadoOrden.Aprobada, orden.Estado);
+    }
+
 }
