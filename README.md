@@ -1,0 +1,32 @@
+# RepairFlow
+
+Portal para aprobar presupuestos de taller entre talleres y empresas de renting.
+
+> En desarrollo. Proyecto de portfolio mientras estudio desarrollo web con C# y .NET.
+
+## El problema
+
+En Euromaster tramité autorizaciones entre talleres y empresas de renting, con más de 200 órdenes de taller al día. Mientras un presupuesto espera aprobación, el coche está parado.
+
+RepairFlow quiere automatizar ese paso: aprobar solo lo que cumple las reglas, enviar a revisión el resto, avisar al taller automáticamente y medir cuánto se tarda en aprobar.
+
+## Estado actual
+
+- [x] Solución con proyecto de dominio y proyecto de tests
+- [x] Estados de una orden de reparación
+- [ ] Transiciones entre estados y sus tests
+- [ ] Líneas de presupuesto e importe total
+- [ ] Persistencia con EF Core y SQL Server
+- [ ] Web con ASP.NET Core MVC
+
+## Tecnologías
+
+C#, .NET 10 y xUnit.
+
+## Cómo ejecutar los tests
+
+Necesitas el SDK de .NET 10.
+
+```bash
+dotnet test
+```
