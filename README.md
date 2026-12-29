@@ -10,6 +10,33 @@ En Euromaster tramité autorizaciones entre talleres y empresas de renting, con 
 
 RepairFlow quiere automatizar ese paso: aprobar solo lo que cumple las reglas, enviar a revisión el resto, avisar al taller automáticamente y medir cuánto se tarda en aprobar.
 
+## Estados de una orden
+
+```mermaid
+stateDiagram-v2
+    [*] --> Borrador
+    Borrador --> Enviada
+    Enviada --> AutoAprobada
+    Enviada --> EnRevision
+
+    EnRevision --> InfoSolicitada
+    InfoSolicitada --> Enviada
+
+    EnRevision --> Aprobada
+    EnRevision --> AprobadaParcial
+    EnRevision --> Rechazada
+
+    AutoAprobada --> EnReparacion
+    Aprobada --> EnReparacion
+    AprobadaParcial --> EnReparacion
+
+    EnReparacion --> Finalizada
+    Finalizada --> Facturada
+
+    Rechazada --> [*]
+    Facturada --> [*]
+```
+
 ## Estado actual
 
 - [x] Solución con proyecto de dominio y proyecto de tests
