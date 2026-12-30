@@ -119,4 +119,54 @@ public class OrdenReparacionTests
 
         Assert.Equal(EstadoOrden.AutoAprobada, orden.Estado);
     }
+
+    [Fact]
+    public void IniciarReparacion_DesdeAprobada_PasaAEnReparacion()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.PasarARevision();
+        orden.Aprobar();
+
+        orden.IniciarReparacion();
+
+        Assert.Equal(EstadoOrden.EnReparacion, orden.Estado);
+    }
+
+    [Fact]
+    public void IniciarReparacion_DesdeAprobadaParcial_PasaAEnReparacion()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.PasarARevision();
+        orden.AprobarParcialmente();
+
+        orden.IniciarReparacion();
+
+        Assert.Equal(EstadoOrden.EnReparacion, orden.Estado);
+    }
+
+    [Fact]
+    public void IniciarReparacion_DesdeAutoAprobada_PasaAEnReparacion()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.AutoAprobar();
+
+        orden.IniciarReparacion();
+
+        Assert.Equal(EstadoOrden.EnReparacion, orden.Estado);
+    }
+
+    [Fact]
+    public void IniciarReparacion_DesdeRechazada_LanzaExcepcion()
+    {
+        var orden = new OrdenReparacion();
+        orden.Enviar();
+        orden.PasarARevision();
+        orden.Rechazar();
+
+        Assert.Throws<InvalidOperationException>(() => orden.IniciarReparacion());
+    }
+
 }

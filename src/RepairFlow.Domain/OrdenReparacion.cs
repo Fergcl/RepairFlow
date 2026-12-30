@@ -40,15 +40,6 @@ public class OrdenReparacion
         Estado = EstadoOrden.Aprobada;
     }
 
-    public void Rechazar()
-    {
-        if (Estado is not (EstadoOrden.EnRevision))
-        {
-            throw new InvalidOperationException($"No se puede rechazar una orden en estado {Estado}.");
-        }
-        Estado = EstadoOrden.Rechazada;
-    }
-
     public void AprobarParcialmente()
     {
         if (Estado is not (EstadoOrden.EnRevision))
@@ -56,6 +47,15 @@ public class OrdenReparacion
             throw new InvalidOperationException($"No se puede aprobar parcialmente una orden en estado {Estado}.");
         }
         Estado = EstadoOrden.AprobadaParcial;
+    }
+
+    public void Rechazar()
+    {
+        if (Estado is not (EstadoOrden.EnRevision))
+        {
+            throw new InvalidOperationException($"No se puede rechazar una orden en estado {Estado}.");
+        }
+        Estado = EstadoOrden.Rechazada;
     }
 
     public void PedirInformacion()
@@ -67,4 +67,12 @@ public class OrdenReparacion
         Estado = EstadoOrden.InfoSolicitada;
     }
 
+    public void IniciarReparacion()
+    {
+        if (Estado is not (EstadoOrden.Aprobada or EstadoOrden.AutoAprobada or EstadoOrden.AprobadaParcial))
+        {
+            throw new InvalidOperationException($"No se puede iniciar la reparación de una orden en estado {Estado}.");
+        }
+        Estado = EstadoOrden.EnReparacion;
+    }
 }
