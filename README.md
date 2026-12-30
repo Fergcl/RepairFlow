@@ -41,7 +41,7 @@ stateDiagram-v2
 
 - [x] Solución con proyecto de dominio y proyecto de tests
 - [x] Estados de una orden de reparación
-- [ ] Transiciones entre estados y sus tests
+- [x] Transiciones entre estados y sus tests
 - [ ] Líneas de presupuesto e importe total
 - [ ] Persistencia con EF Core y SQL Server
 - [ ] Web con ASP.NET Core MVC
