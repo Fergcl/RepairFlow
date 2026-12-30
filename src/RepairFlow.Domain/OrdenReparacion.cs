@@ -75,4 +75,22 @@ public class OrdenReparacion
         }
         Estado = EstadoOrden.EnReparacion;
     }
+
+    public void Finalizar()
+    {
+        if (Estado is not (EstadoOrden.EnReparacion))
+        {
+            throw new InvalidOperationException($"No se puede finalizar una orden en estado {Estado}.");
+        }
+        Estado = EstadoOrden.Finalizada;
+    }
+
+    public void Facturar()
+    {
+        if (Estado is not (EstadoOrden.Finalizada))
+        {
+            throw new InvalidOperationException($"No se puede facturar orden en estado {Estado}.");
+        }
+        Estado = EstadoOrden.Facturada;
+    }
 }
