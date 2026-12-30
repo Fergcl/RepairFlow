@@ -1,4 +1,5 @@
 # RepairFlow
+![CI](https://github.com/Fergcl/RepairFlow/actions/workflows/ci.yml/badge.svg)
 
 Portal para aprobar presupuestos de taller entre talleres y empresas de renting.
 
@@ -42,7 +43,9 @@ stateDiagram-v2
 - [x] Solución con proyecto de dominio y proyecto de tests
 - [x] Estados de una orden de reparación
 - [x] Transiciones entre estados y sus tests
-- [ ] Líneas de presupuesto e importe total
+- [x] Líneas de presupuesto con validación e importe calculado
+- [x] Integración continua con GitHub Actions
+- [ ] Líneas dentro de la orden e importe total
 - [ ] Persistencia con EF Core y SQL Server
 - [ ] Web con ASP.NET Core MVC
 
