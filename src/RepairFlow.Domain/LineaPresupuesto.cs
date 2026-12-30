@@ -28,9 +28,9 @@ public class LineaPresupuesto
         }
         Cantidad = cantidad;
 
-        if (precioUnitario <= 0)
+        if (precioUnitario < 0)
         {
-            throw new ArgumentException("El precio por unidad no puede ser menor o igual a 0");
+            throw new ArgumentException("El precio por unidad no puede ser menor a 0");
         }
         PrecioUnitario = precioUnitario;
     }
