@@ -1,6 +1,6 @@
 ﻿namespace RepairFlow.Domain.Tests;
 
-public class LineaPresupuestoTest
+public class LineaPresupuestoTests
 {
     [Fact]
     public void Importe_ConCantidadYPrecio_LosMultiplica()
