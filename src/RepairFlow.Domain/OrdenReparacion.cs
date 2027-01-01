@@ -4,6 +4,12 @@ public class OrdenReparacion
 {
     public EstadoOrden Estado { get; private set; } = EstadoOrden.Borrador;
 
+    private readonly List<LineaPresupuesto> _lineasPresupuesto = [];
+
+    public IReadOnlyList<LineaPresupuesto> Lineas => _lineasPresupuesto.AsReadOnly();
+
+    public decimal ImporteTotal => _lineasPresupuesto.Sum(l => l.Importe);
+
     public void Enviar()
     {
         if (Estado is not (EstadoOrden.Borrador or EstadoOrden.InfoSolicitada))
@@ -93,4 +99,14 @@ public class OrdenReparacion
         }
         Estado = EstadoOrden.Facturada;
     }
+
+    public void AgregarLinea(LineaPresupuesto linea)
+    {
+        if (Estado is not (EstadoOrden.Borrador or EstadoOrden.InfoSolicitada))
+        {
+            throw new InvalidOperationException($"No se pueden añadir lineas a una orden en estado {Estado}.");
+        }
+        _lineasPresupuesto.Add(linea);
+    }
+
 }

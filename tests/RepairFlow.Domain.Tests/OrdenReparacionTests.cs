@@ -196,4 +196,29 @@ public class OrdenReparacionTests
         Assert.Equal(EstadoOrden.Facturada, orden.Estado);
     }
 
+    [Fact]
+    public void AgregarLinea_EnBorrador_SumaAlImporteTotal()
+    {
+        var orden = new OrdenReparacion();
+        var linea = new LineaPresupuesto(TipoLinea.Neumatico, "Neumático Marca A", 2, 45m);
+        var linea2 = new LineaPresupuesto(TipoLinea.Neumatico, "Neumático Marca B", 2, 5m);
+        orden.AgregarLinea(linea);
+        orden.AgregarLinea(linea2);
+
+        decimal total = orden.ImporteTotal;
+
+        Assert.Equal(100m, total);
+    }
+
+
+    [Fact]
+    public void AgregarLinea_OrdenEnviada_LanzaExcepcion()
+    {
+        var orden = new OrdenReparacion();
+        var linea = new LineaPresupuesto(TipoLinea.Neumatico, "Neumático Marca A", 2, 45m);
+        orden.Enviar();
+
+        Assert.Throws<InvalidOperationException>(() => orden.AgregarLinea(linea));
+    }
+
 }
