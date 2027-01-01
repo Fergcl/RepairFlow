@@ -45,9 +45,24 @@ stateDiagram-v2
 - [x] Transiciones entre estados y sus tests
 - [x] Líneas de presupuesto con validación e importe calculado
 - [x] Integración continua con GitHub Actions
-- [ ] Líneas dentro de la orden e importe total
+- [x] Líneas dentro de la orden e importe total
 - [ ] Persistencia con EF Core y SQL Server
 - [ ] Web con ASP.NET Core MVC
+
+## Hoja de ruta
+
+El proyecto avanza por niveles. Cada uno se cierra cuando funciona y está probado.
+
+## Hoja de ruta
+
+- [x] **Dominio:** reglas de negocio, estados y tests
+- [x] **Integración continua:** GitHub Actions
+- [ ] **Datos:** SQL Server y EF Core
+- [ ] **Web:** ASP.NET Core MVC
+- [ ] **Git profesional:** ramas y Pull Requests
+- [ ] **Docker:** Docker Compose
+- [ ] **Despliegue:** demo pública
+- [ ] **Extras:** roles, API REST, notificaciones e IA
 
 ## Tecnologías
 
