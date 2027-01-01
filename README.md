@@ -64,6 +64,26 @@ El proyecto avanza por niveles. Cada uno se cierra cuando funciona y está proba
 - [ ] **Despliegue:** demo pública
 - [ ] **Extras:** roles, API REST, notificaciones e IA
 
+## Estructura
+
+Monolito modular: una sola aplicación, dividida en proyectos con responsabilidades separadas.
+
+```
+src/
+  RepairFlow.Domain/ reglas del negocio: estados, líneas e importes
+  RepairFlow.Infrastructure/ base de datos con EF Core (en construcción)
+tests/
+  RepairFlow.Domain.Tests/ pruebas de las reglas
+```
+
+```mermaid
+flowchart BT
+    Infrastructure --> Domain
+    Tests[Domain.Tests] --> Domain
+```
+
+Las dependencias apuntan hacia el dominio, que no conoce a nadie. Así las reglas se prueban sin base de datos.
+
 ## Tecnologías
 
 C#, .NET 10 y xUnit.
