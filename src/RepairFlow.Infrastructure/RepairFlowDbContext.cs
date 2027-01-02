@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
+using RepairFlow.Domain;
 
-namespace RepairFlow.Infrastructure
+namespace RepairFlow.Infrastructure;
+
+public class RepairFlowDbContext(DbContextOptions<RepairFlowDbContext> options) : DbContext(options)
 {
-    internal class RepairFlowDbContext
-    {
-    }
+    public DbSet<OrdenReparacion> OrdenesDeReparacion => Set<OrdenReparacion>();
 }
