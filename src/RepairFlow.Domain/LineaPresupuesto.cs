@@ -2,6 +2,8 @@
 
 public class LineaPresupuesto
 {
+    public int Id { get; private set; }
+
     public TipoLinea Tipo { get; }
 
     public string Descripcion { get; }

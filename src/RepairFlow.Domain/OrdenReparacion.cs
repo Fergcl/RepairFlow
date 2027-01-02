@@ -2,6 +2,8 @@
 
 public class OrdenReparacion
 {
+    public int Id { get; private set; }
+
     public EstadoOrden Estado { get; private set; } = EstadoOrden.Borrador;
 
     private readonly List<LineaPresupuesto> _lineasPresupuesto = [];
